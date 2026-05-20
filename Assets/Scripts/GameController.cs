@@ -5,8 +5,8 @@ public class GameController : MonoBehaviour
 {
     public static GameController Instance; 
 
-    public bool plrHaveKey = false;
-    private PlayerController player;
+    public bool plrHaveKey;
+    private PlayerController _player;
 
     void Awake()
     {
@@ -15,16 +15,16 @@ public class GameController : MonoBehaviour
 
     void Start()
     {
-        player = Object.FindFirstObjectByType<PlayerController>();
+        _player = Object.FindAnyObjectByType<PlayerController>();
     }
 
     void Update()
     {
-        if (player != null)
+        if (_player != null)
         {
-            if (player.life <= 0)
+            if (_player.life <= 0)
             {
-                Destroy(player.gameObject);
+                Destroy(_player.gameObject);
                 SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex); 
             }
         }

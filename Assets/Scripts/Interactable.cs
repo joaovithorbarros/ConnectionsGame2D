@@ -3,9 +3,9 @@ using UnityEngine;
 public class Interactable : MonoBehaviour
 {
     public GameObject iconE;
-    protected bool hasBeenInteracted = false;
-    protected PlayerController player;
-    protected bool isPlayerInside = false;
+    protected bool HasBeenInteracted;
+    protected PlayerController Player;
+    protected bool IsPlayerInside;
 
     void Start()
     {
@@ -16,9 +16,9 @@ public class Interactable : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            player = collision.GetComponent<PlayerController>();
-            isPlayerInside = true;
-            if (!hasBeenInteracted && iconE != null) iconE.SetActive(true);
+            Player = collision.GetComponent<PlayerController>();
+            IsPlayerInside = true;
+            if (!HasBeenInteracted && iconE != null) iconE.SetActive(true);
         }
     }
 
@@ -26,16 +26,16 @@ public class Interactable : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            isPlayerInside = false;
+            IsPlayerInside = false;
             if (iconE != null) iconE.SetActive(false);
         }
     }
 
     protected virtual void Update()
     {
-        if (isPlayerInside && !hasBeenInteracted && player != null)
+        if (IsPlayerInside && !HasBeenInteracted && Player != null)
         {
-            if (Input.GetKeyDown(KeyCode.E) && player.canInteract)
+            if (Input.GetKeyDown(KeyCode.E) && Player.canInteract)
             {
                 InteractAction();
             }

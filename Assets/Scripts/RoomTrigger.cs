@@ -2,20 +2,20 @@ using UnityEngine;
 
 public class RoomTrigger : MonoBehaviour
 {
-    private GridCamera cameraGrid;
+    private GridCamera _cameraGrid;
 
     void Start()
     {
-        cameraGrid = Object.FindFirstObjectByType<GridCamera>();
+        _cameraGrid = Object.FindAnyObjectByType<GridCamera>();
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))
         {
-            if (cameraGrid != null)
+            if (_cameraGrid != null)
             {
-                cameraGrid.MoveToPosition(transform.position);
+                _cameraGrid.MoveToRoomCenter(transform.position);
             }
         }
     }

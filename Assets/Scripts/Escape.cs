@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public class Escape : Interactable
@@ -7,9 +6,9 @@ public class Escape : Interactable
     {
         if (collision.CompareTag("Player"))
         {
-            if (GameController.Instance.plrHaveKey == true)
+            if (GameController.Instance.plrHaveKey)
             {
-                Debug.Log("YOU WON");
+                Debug.Log("YOU GET KEY");
             }
         }
     }
